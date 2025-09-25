@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🧱 Hexaface</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, monospace; margin: 1rem; background: #1a1a2e; color: #e6e6e6; }
+    h1 { color: #4ecca3; font-size: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin: 0.8rem 0; }
+    .cell { background: #16213e; padding: 0.6rem; border-radius: 6px; text-align: center; font-size: 0.8rem; }
+    .face { margin: 0.1rem 0; }
+    .face-label { display: inline-block; width: 18px; color: #ff6b6b; font-weight: bold; }
+    .face-value { color: #4ecca3; }
+    button { padding: 0.35rem 0.5rem; margin: 0.15rem 0.1rem; background: #4ecca3; color: #1a1a2e; border: none; border-radius: 4px; font-size: 0.85rem; }
+    .verse-btn { background: #ff6b6b; }
+    .log { background: #0f3460; padding: 0.6rem; border-radius: 6px; margin-top: 0.8rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>🧱 Hexaface</h1>
+  <p><em>Reality, face by face.</em></p>
+
+  <div>
+    <button onclick="init()">Reset</button>
+    <button onclick="rotate()">Rotate</button>
+    <button onclick="entangle()">Entangle</button>
+    <button onclick="measure()">Measure</button>
+    <button class="verse-btn" onclick="verse()">🙏 Q</button>
+  </div>
+
+  <h3>Lattice (2×2)</h3>
+  <div class="grid" id="grid"></div>
+  <div class="log" id="log">Log: Hexaface ready.</div>
+
+  <script>
+    let cells = [[0.7,0,0.3,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];
+    const FACES = ["+X","-X","+Y","-Y","+Z","-Z"];
+
+    const update = () => {
+      const g = document.getElementById("grid");
+      g.innerHTML = "";
+      cells.forEach((c, i) => {
+        const d = document.createElement("div");
+        d.className = "cell";
+        d.innerHTML = `<div>Cube ${i}</div>`;
+        FACES.forEach((f, j) => {
+          const v = c[j].toFixed(2);
+          const clr = j===5 && v>0.5 ? "#ff6b6b" : "#4ecca3";
+          d.innerHTML += `<div class="face"><span class="face-label">${f}</span> <span style="color:${clr}">${v}</span></div>`;
+        });
+        g.appendChild(d);
+      });
+    };
+
+    const init = () => {
+      cells = [[0.7,0,0.3,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];
+      update();
+      log("Intialized.");
+    };
+
+    const rotate = () => {
+      cells.forEach(c => {
+        [c[0], c[2], c[4]] = [c[4], c[0], c[2]];
+      });
+      update();
+      log("Rotated faces.");
+    };
+
+    const entangle = () => {
+      cells[0][5] = cells[1][5] = 0.9;
+      update();
+      log("Entangled Cubes 0-1.");
+    };
+
+    const measure = () => {
+      const i = Math.floor(Math.random()*4);
+      cells[i] = cells[i].map(() => Math.random()>0.5?1:0);
+      update();
+      log(`Measured Cube ${i}`);
+    };
+
+    const log = (m) => { document.getElementById("log").textContent = "Log: " + m; };
+
+    const VERSES = [
+      "“Let there be Cells — and let each Cell be a Cube, bearing Six Faces of State.” — Book of Q, 10:1",
+      "“The Gates shall rotate Faces, transfer Fluxes, and entangle Backs.” — Book of Q, 10:9",
+      "“And the System was named Hexaface — for it bore Six Faces.” — Book of Q, 12:1"
+    ];
+
+    const verse = () => {
+      const v = VERSES[Math.floor(Math.random()*VERSES.length)];
+      log(v);
+      alert(v);
+    };
+
+    init();
+  </script>
+</body>
+</html>
