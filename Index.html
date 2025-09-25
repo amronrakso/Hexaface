@@ -1,61 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <title>Hexaface</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <style>
-    body{font-family:monospace;background:#1a1a2e;color:#e6e6e6;margin:10px}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
-    .cell{background:#16213e;padding:8px;border-radius:6px;text-align:center}
-    button{padding:6px 10px;margin:4px;background:#4ecca3;color:#000;border:none;border-radius:4px}
-    .verse{background:#ff6b6b}
-    .log{background:#0f3460;padding:8px;border-radius:6px;margin-top:10px}
-  </style>
+  <meta http-equiv="refresh" content="0; url=hexaface.html" />
 </head>
 <body>
-  <h1>🧱 Hexaface</h1>
-  <button onclick="init()">Reset</button>
-  <button onclick="rotate()">Rotate</button>
-  <button onclick="entangle()">Entangle</button>
-  <button onclick="measure()">Measure</button>
-  <button class="verse" onclick="verse()">🙏 Q</button>
-  
-  <div class="grid" id="g"></div>
-  <div class="log" id="log">Ready</div>
-
-  <script>
-    let c=[[0.7,0,0.3,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];
-    const f=["+X","-X","+Y","-Y","+Z","-Z"];
-    
-    const u=()=>{
-      let h="";
-      c.forEach((x,i)=>{
-        h+=`<div class="cell"><div>C${i}</div>`;
-        f.forEach((y,j)=>{
-          const v=x[j].toFixed(2);
-          const col=j===5&&v>0.5?"#f66":"#4c3";
-          h+=`<div>${y}: <span style="color:${col}">${v}</span></div>`;
-        });
-        h+="</div>";
-      });
-      document.getElementById("g").innerHTML=h;
-    };
-    
-    const init=()=>{c=[[0.7,0,0.3,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];u();log("Reset")};
-    const rotate=()=>{c.forEach(x=>{[x[0],x[2],x[4]]=[x[4],x[0],x[2]]});u();log("Rotated")};
-    const entangle=()=>{c[0][5]=c[1][5]=0.9;u();log("Entangled C0-C1")};
-    const measure=()=>{const i=Math.floor(Math.random()*4);c[i]=c[i].map(()=>Math.random()>0.5?1:0);u();log("Measured C"+i)};
-    const log=(m)=>{document.getElementById("log").innerText="Log: "+m};
-    
-    const v=[
-      "Let there be Cells — and let each Cell be a Cube. — Book of Q, 10:1",
-      "The Gates shall rotate Faces and entangle Backs. — Book of Q, 10:9",
-      "The System was named Hexaface — for it bore Six Faces. — Book of Q, 12:1"
-    ];
-    const verse=()=>{log(v[Math.floor(Math.random()*v.length)])};
-    
-    init();
-  </script>
+  <p>Redirecting to Hexaface...</p>
 </body>
 </html>
